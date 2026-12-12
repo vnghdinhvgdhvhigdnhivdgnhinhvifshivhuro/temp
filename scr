@@ -1,19 +1,4 @@
-
-emotedash = true
-nosidedashendlag = true
-sidedashcancel = true
-frontdashcancel = false
-nostun = false
-lockon = false
-saitamaultindicator = false
-deathcounterindicator = false
-m1resetpredict = false
-noblockanimation = false
-cframespeed = false
-lagreplication = false
-lagreplicationamount = 0
-cframespeedamount = 16
-
+print("start")
 local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
 
 local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
@@ -25,6 +10,32 @@ local Toggles = Library.Toggles
 
 Library.ForceCheckbox = false
 Library.ShowToggleFrameInKeybinds = true
+
+
+local Window = Library:CreateWindow({
+    Center = true,
+    AutoShow = true,
+    Title = "Tempest Hub",
+    Footer = "Tempest Hub",
+    Icon = 95816097006870,
+    NotifySide = "Right",
+    ShowCustomCursor = true,
+}) print("WINDOW CREATED") -- TEST REMOVE LATER
+
+local Tabs = {
+    Main = Window:AddTab("Main", "user"),
+    Compatibility = Window:AddTab("Compatibility", "search"),
+    UI = Window:AddTab("UI", "settings"),
+    Credits = Window:AddTab("Credits", "users"),
+} print("tabs created")
+
+local Left = Tabs.Main:AddLeftGroupbox("Dash Modifications")
+local Right = Tabs.Main:AddRightGroupbox("Combat")
+
+local Movement = Tabs.Main:AddLeftGroupbox("Movement")
+local Visual = Tabs.Main:AddRightGroupbox("Visual")
+local Lag = Tabs.Main:AddLeftGroupbox("Lag Manipulation")
+
 
 -- Original feature variables
 emotedash = true
@@ -42,29 +53,6 @@ lagreplication = false
 lagreplicationamount = 0
 cframespeedamount = 16
 
-local Window = Library:CreateWindow({
-    Center = true,
-    AutoShow = true,
-    Title = "Tempest Hub",
-    Footer = "Tempest Hub",
-    Icon = 95816097006870,
-    NotifySide = "Right",
-    ShowCustomCursor = true,
-})
-
-local Tabs = {
-    Main = Window:AddTab("Main", "user"),
-    Compatibility = Window:AddTab("Compatibility", "search"),
-    UI = Window:AddTab("UI", "settings"),
-    Credits = Window:AddTab("Credits", "users"),
-}
-
-local Left = Tabs.Main:AddLeftGroupbox("Dash Modifications")
-local Right = Tabs.Main:AddRightGroupbox("Combat")
-
-local Movement = Tabs.Main:AddLeftGroupbox("Movement")
-local Visual = Tabs.Main:AddRightGroupbox("Visual")
-local Lag = Tabs.Main:AddLeftGroupbox("Lag Manipulation")
 
 -- DASH MODIFICATIONS
 
@@ -370,7 +358,7 @@ MenuGroup:AddButton({
 Library.ToggleKeybind = Options.MenuKeybind
 
 -- THEME AND CONFIGURATION
-
+uis:IsKeyDown(Enum.KeyCode.W)
 ThemeManager:SetLibrary(Library)
 SaveManager:SetLibrary(Library)
 
@@ -388,7 +376,7 @@ SaveManager:LoadAutoloadConfig()
 Library:OnUnload(function()
     print("Tempest Hub unloaded")
 end)
-local vu6 = v4(Library, v5)
+
 
 local function playSound(soundId, p8, p9)
     local v10 = Instance.new("Sound")
@@ -578,7 +566,7 @@ local function emoteDashSetup(char)
     local vu105 = char:WaitForChild("HumanoidRootPart")
     local connection = uis.InputBegan:Connect(function(input, t)
         if not t then
-            if sidedashcancel and input.KeyCode == Enum.KeyCode[vu48.CurrentKeybind] and not (iis:IsKeyDown(Enum.KeyCode.W) or (uis:IsKeyDown(Enum.KeyCode.S) or isAnimationRunning(char, 10491993682))) then
+            if sidedashcancel and input.KeyCode == Enum.KeyCode[Options.sidedashcancelKeybind.Value] and not (uis:IsKeyDown(Enum.KeyCode.W) or (uis:IsKeyDown(Enum.KeyCode.S) or isAnimationRunning(char, 10491993682))) then
                 local vel = vu105:FindFirstChild("dodgevelocity")
                 local newvel = vu105:FindFirstChild("newdodgevelocity")
                 if newvel then
@@ -614,7 +602,7 @@ local function frontdashCancelSetup(char)
     local hrp = char:WaitForChild("HumanoidRootPart")
     local connection = uis.InputBegan:Connect(function(p119, p120)
         if not p120 then
-            if frontdashcancel and p119.KeyCode == Enum.KeyCode[vu50.CurrentKeybind] then
+            if frontdashcancel and p119.KeyCode == Enum.KeyCode[Options.frontdashcancelKeybind.Value] then
                 local moveme = hrp:FindFirstChild("moveme")
                 local newmoveme = hrp:FindFirstChild("newmoveme")
                 if newmoveme and not newmoveme:GetAttribute("End") then
@@ -708,7 +696,7 @@ end
 local function sideAndBackdashMultiplierSetup(char)
     local hrp = char:WaitForChild("HumanoidRootPart")
     hrp.ChildAdded:Connect(function(pu143)
-        if pu143.Name == "dodgevelocity" and vu46.CurrentValue ~= 1 then
+        if pu143.Name == "dodgevelocity" and Options.sidedashdistancemultiplier.Value ~= 1 then
             local vu144 = pu143:Clone()
             vu144.Name = "newdodgevelocity"
             vu144.Parent = hrp
@@ -734,7 +722,8 @@ end
 local function frontdashmultiplierSetup(p150)
     local vu151 = p150:WaitForChild("HumanoidRootPart")
     vu151.ChildAdded:Connect(function(pu152)
-        if pu152.Name == "moveme" and vu51.CurrentValue ~= 1 then
+        if pu152.Name == "moveme" and Options.frontdashdistancemultiplier.Value
+ ~= 1 then
             if pu152:GetAttribute("End") then
                 return
             end
@@ -912,7 +901,7 @@ if vu25() then
         }
         if v198 == "FireServer" and p197.Name == "Communicate" then
             if v199[1].Dash and v199[1].Dash == Enum.KeyCode.D or v199[1].Dash == Enum.KeyCode.A then
-                task.wait(vu45.CurrentValue or 0)
+                task.wait(Options.sidedashdelay.Value or 0)
                 return vu196(p197, ...)
             end
         elseif emotedash and (v198 == "SetAttribute" and (p197.Name == lplr.Name and v199[1] == "_JustDashed")) or v199[1] == "EmoteStarted" then
@@ -926,7 +915,7 @@ end
 if not isMobile then
     uis.InputBegan:Connect(function(p200, p201)
         if not p201 then
-            if lockon and p200.KeyCode == Enum.KeyCode[vu71.CurrentKeybind] then
+            if lockon and p200.KeyCode == Enum.KeyCode[Options.lockonkeybind.Value] then
                 if vu189 then
                     vu189 = nil
                     vu191.Adornee = nil
