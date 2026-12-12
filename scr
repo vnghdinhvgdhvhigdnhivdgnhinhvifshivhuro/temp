@@ -1,0 +1,1032 @@
+
+emotedash = true
+nosidedashendlag = true
+sidedashcancel = true
+frontdashcancel = false
+nostun = false
+lockon = false
+saitamaultindicator = false
+deathcounterindicator = false
+m1resetpredict = false
+noblockanimation = false
+cframespeed = false
+lagreplication = false
+lagreplicationamount = 0
+cframespeedamount = 16
+
+local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
+
+local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
+local ThemeManager = loadstring(game:HttpGet(repo .. "addons/ThemeManager.lua"))()
+local SaveManager = loadstring(game:HttpGet(repo .. "addons/SaveManager.lua"))()
+
+local Options = Library.Options
+local Toggles = Library.Toggles
+
+Library.ForceCheckbox = false
+Library.ShowToggleFrameInKeybinds = true
+
+-- Original feature variables
+emotedash = true
+nosidedashendlag = true
+sidedashcancel = true
+frontdashcancel = false
+nostun = false
+lockon = false
+saitamaultindicator = false
+deathcounterindicator = false
+m1resetpredict = false
+noblockanimation = false
+cframespeed = false
+lagreplication = false
+lagreplicationamount = 0
+cframespeedamount = 16
+
+local Window = Library:CreateWindow({
+    Center = true,
+    AutoShow = true,
+    Title = "Tempest Hub",
+    Footer = "Tempest Hub",
+    Icon = 95816097006870,
+    NotifySide = "Right",
+    ShowCustomCursor = true,
+})
+
+local Tabs = {
+    Main = Window:AddTab("Main", "user"),
+    Compatibility = Window:AddTab("Compatibility", "search"),
+    UI = Window:AddTab("UI", "settings"),
+    Credits = Window:AddTab("Credits", "users"),
+}
+
+local Left = Tabs.Main:AddLeftGroupbox("Dash Modifications")
+local Right = Tabs.Main:AddRightGroupbox("Combat")
+
+local Movement = Tabs.Main:AddLeftGroupbox("Movement")
+local Visual = Tabs.Main:AddRightGroupbox("Visual")
+local Lag = Tabs.Main:AddLeftGroupbox("Lag Manipulation")
+
+-- DASH MODIFICATIONS
+
+Left:AddToggle("emotedash", {
+    Text = "Legit Emote Dash",
+    Default = true,
+    Callback = function(p43)
+        emotedash = p43
+    end,
+})
+
+Left:AddToggle("nosidedashendlag", {
+    Text = "No Side Dash Endlag",
+    Default = true,
+    Callback = function(p44)
+        nosidedashendlag = p44
+    end,
+})
+
+Left:AddSlider("sidedashdelay", {
+    Text = "Side Dash Remote Delay",
+    Default = 0,
+    Min = 0,
+    Max = 3,
+    Rounding = 2,
+    Suffix = "seconds",
+    Callback = function(Value)
+    end,
+})
+
+Left:AddSlider("sidedashdistancemultiplier", {
+    Text = "Side Dash/Back Dash Distance Multiplier",
+    Default = 1,
+    Min = 0,
+    Max = 10,
+    Rounding = 1,
+    Suffix = "x",
+    Callback = function(Value)
+    end,
+})
+
+Left:AddToggle("sidedashcancel", {
+    Text = "Side Dash Cancel",
+    Default = true,
+    Callback = function(p47)
+        sidedashcancel = p47
+    end,
+})
+
+Left:AddLabel("Side Dash Cancel Keybind")
+    :AddKeyPicker("sidedashcancelKeybind", {
+        Default = "Q",
+        Mode = "Toggle",
+        Text = "Side Dash Cancel Keybind",
+        NoUI = false,
+        Callback = function(Value)
+        end,
+    })
+
+Left:AddToggle("frontdashcancel", {
+    Text = "Front Dash Cancel",
+    Default = false,
+    Callback = function(p49)
+        frontdashcancel = p49
+    end,
+})
+
+Left:AddLabel("Front Dash Cancel Keybind")
+    :AddKeyPicker("frontdashcancelKeybind", {
+        Default = "Q",
+        Mode = "Toggle",
+        Text = "Front Dash Cancel Keybind",
+        NoUI = false,
+        Callback = function(Value)
+        end,
+    })
+
+Left:AddSlider("frontdashdistancemultiplier", {
+    Text = "Front Dash Distance Multiplier",
+    Default = 1,
+    Min = 0,
+    Max = 10,
+    Rounding = 1,
+    Suffix = "x",
+    Callback = function(Value)
+    end,
+})
+
+Left:AddToggle("frontdashcancel", {
+    Text = "Front Dash Cancel",
+    Default = false,
+    Callback = function(p42)
+        workspace:SetAttribute("NoDashCooldown", p42)
+    end,
+})
+
+-- COMBAT
+
+Right:AddToggle("nostun", {
+    Text = "No Stun",
+    Default = false,
+    Callback = function(p52)
+        nostun = p52
+    end,
+})
+
+Right:AddToggle("m1resetpredict", {
+    Text = "Predict M1 Reset Fail",
+    Default = false,
+    Callback = function(p53)
+        m1resetpredict = p53
+    end,
+})
+
+Right:AddToggle("noblockanimation", {
+    Text = "No Block Animation",
+    Default = false,
+    Callback = function(p54)
+        noblockanimation = p54
+    end,
+})
+
+Right:AddToggle("lockon", {
+    Text = "Lock On",
+    Default = false,
+    Callback = function(p70)
+        lockon = p70
+        local _ = lockon
+        vu55 = vu55
+        if isMobile and lockon then
+            if vu55 then
+                vu55 = nil
+                vu56.Adornee = nil
+                vu56.Enabled = false
+            else
+                vu55 = vu69()
+                vu56.Adornee = vu69() or nil
+                vu56.Enabled = true
+            end
+        end
+    end,
+})
+
+-- MOVEMENT
+
+Movement:AddToggle("nofatigue", {
+    Text = "No Fatigue (For Jumping)",
+    Default = false,
+    Callback = function(p72)
+        workspace:SetAttribute("NoFatigue", p72)
+    end,
+})
+
+Movement:AddToggle("cframespeed", {
+    Text = "CFrame Speed",
+    Default = false,
+    Callback = function(p73)
+        cframespeed = p73
+    end,
+})
+
+Movement:AddSlider("cframespeedamount", {
+    Text = "CFrame Speed Amount",
+    Default = 16,
+    Min = 0,
+    Max = 500,
+    Rounding = 0,
+    Suffix = "speed",
+    Callback = function(p74)
+        cframespeedamount = p74
+    end,
+})
+
+-- LAG MANIPULATION
+
+Lag:AddToggle("lagreplication", {
+    Text = "Lag Replication",
+    Default = false,
+    Callback = function(p75)
+        lagreplication = p75
+    end,
+})
+
+Lag:AddLabel("Lag Replication Keybind")
+    :AddKeyPicker("lagreplicationkeybind", {
+        Default = "X",
+        Mode = "Toggle",
+        Text = "Lag Replication Keybind",
+        NoUI = false,
+        Callback = function(Value)
+        end,
+    })
+
+Lag:AddSlider("lagreplicationamount", {
+    Text = "Lag Replication Amount",
+    Default = 0,
+    Min = 0,
+    Max = 1000,
+    Rounding = 0,
+    Suffix = "ms",
+    Callback = function(p77)
+        lagreplicationamount = p77
+    end,
+})
+
+Visual:AddToggle("saitamaultindicator", {
+    Text = "Saitama Ultimate Indicator",
+    Default = false,
+    Callback = function(diddy)
+        lplr:SetAttribute("ExtraSlots", diddy)
+    end,
+})
+
+Visual:AddToggle("saitamaultindicator", {
+    Text = "Saitama Ultimate Indicator",
+    Default = false,
+    Callback = function(diddy2)
+        lplr:SetAttribute("EmoteSearchBar", diddy2)
+    end,
+})
+lplr:SetAttribute("EmoteSearchBar", true)
+Visual:AddToggle("saitamaultindicator", {
+    Text = "Saitama Ultimate Indicator",
+    Default = false,
+    Callback = function(p78)
+        saitamaultindicator = p78
+    end,
+})
+
+Visual:AddToggle("deathcounterindicator", {
+    Text = "Death Counter Indicator",
+    Default = false,
+    Callback = function(p79)
+        deathcounterindicator = p79
+    end,
+})
+
+Visual:AddSlider("fovamount", {
+    Text = "FOV Amount",
+    Default = 70,
+    Min = 0,
+    Max = 120,
+    Rounding = 0,
+    Callback = function(Value)
+        workspace.CurrentCamera.FieldOfView = Value
+    end,
+})
+
+-- UI SETTINGS
+
+local MenuGroup = Tabs.UI:AddLeftGroupbox("Menu", "wrench")
+
+MenuGroup:AddToggle("KeybindMenuOpen", {
+    Text = "Open Keybind Menu",
+    Default = Library.KeybindFrame.Visible,
+    Callback = function(Value)
+        Library.KeybindFrame.Visible = Value
+    end,
+})
+
+MenuGroup:AddToggle("ShowCustomCursor", {
+    Text = "Custom Cursor",
+    Default = true,
+    Callback = function(Value)
+        Library.ShowCustomCursor = Value
+    end,
+})
+
+MenuGroup:AddDropdown("NotificationSide", {
+    Text = "Notification Side",
+    Values = {"Left", "Right"},
+    Default = "Right",
+    Callback = function(Value)
+        Library:SetNotifySide(Value)
+    end,
+})
+
+MenuGroup:AddDropdown("DPIDropdown", {
+    Text = "DPI Scale",
+    Values = {"50%", "75%", "100%", "125%", "150%", "175%", "200%"},
+    Default = "100%",
+    Callback = function(Value)
+        Library:SetDPIScale(tonumber(Value:gsub("%%", "")))
+    end,
+})
+
+MenuGroup:AddDivider()
+
+MenuGroup:AddLabel("Menu bind")
+    :AddKeyPicker("MenuKeybind", {
+        Default = "RightShift",
+        NoUI = true,
+        Text = "Menu keybind",
+    })
+
+MenuGroup:AddButton({
+    Text = "Unload",
+    Func = function()
+        Library:Unload()
+    end,
+})
+
+Library.ToggleKeybind = Options.MenuKeybind
+
+-- THEME AND CONFIGURATION
+
+ThemeManager:SetLibrary(Library)
+SaveManager:SetLibrary(Library)
+
+SaveManager:IgnoreThemeSettings()
+SaveManager:SetIgnoreIndexes({"MenuKeybind"})
+
+ThemeManager:SetFolder("tempest-hub")
+SaveManager:SetFolder("tempest-hub")
+
+SaveManager:BuildConfigSection(Tabs.UI)
+ThemeManager:ApplyToTab(Tabs.UI)
+
+SaveManager:LoadAutoloadConfig()
+
+Library:OnUnload(function()
+    print("Tempest Hub unloaded")
+end)
+local vu6 = v4(Library, v5)
+
+local function playSound(soundId, p8, p9)
+    local v10 = Instance.new("Sound")
+    v10.Name = "_Sound"
+    v10.Parent = game:GetService("CoreGui")
+    v10.SoundId = ("https://www.roblox.com/asset/?id=%s"):format(tostring(SoundId))
+    v10.Volume = p8 or 1
+    v10.Looped = p9 or false
+    v10.PlayOnRemove = true
+    v10:Destroy()
+end
+local vu15 = {
+    getrawmetatable = function()
+        if not getrawmetatable then
+            return "Failed to use getrawmetatable because it doesn\'t exist"
+        end
+        if not setmetatable then
+            return "Failed to use setmetatable because it doesn\'t exist"
+        end
+        local v12 = {
+            __metatable = "Locked!"
+        }
+        local v13 = setmetatable({}, v12)
+        return getrawmetatable(v13) == v12 and true or "Did not return the metatable"
+    end,
+    setreadonly = function()
+        if not setreadonly then
+            return "Failed to use setreadonly because it doesn\'t exist"
+        end
+        object = {
+            success = false
+        }
+        table.freeze(object)
+        local _, v14 = pcall(function()
+            setreadonly(object, false)
+            object.success = true
+        end)
+        return object.success and true or (v14 ~= nil and tostring(v14) or "Did not allow the table to be modified")
+    end
+}
+local vu16 = {
+    ["Side Dash Remote Delay"] = {
+        "getrawmetatable",
+        "setreadonly"
+    },
+    ["Legit Emote Dash"] = {
+        "getrawmetatable",
+        "setreadonly"
+    }
+}
+local function vu25()
+    local v17, v18, v19 = pairs(vu15)
+    local v20 = 0
+    local v21 = {}
+    local v22 = 0
+    while true do
+        local v23
+        v19, v23 = v17(v18, v19)
+        if v19 == nil then
+            break
+        end
+        v20 = v20 + 1
+        local v24 = v23()
+        if v24 == true then
+            v22 = v22 + 1
+        else
+            table.insert(v21, {
+                v19,
+                tostring(v24)
+            })
+        end
+    end
+    if v22 == v20 then
+        return true
+    else
+        return false, v21
+    end
+end
+local plrs = game:GetService("Players")
+local lplr = plrs.LocalPlayer
+local uis = game:GetService("UserInputService")
+game:GetService("StarterGui")
+local vu29 = game:GetService("TweenService")
+local vu30 = game:GetService("RunService")
+local vu31 = workspace.CurrentCamera
+local v32 = vu6
+local vu55 = nil
+local vu56 = Instance.new("BillboardGui")
+vu56.Parent = game:GetService("CoreGui")
+vu56.AlwaysOnTop = true
+vu56.Size = UDim2.new(7, 0, 7, 0)
+vu56.StudsOffset = Vector3.new(0, - 0.35, 0)
+local v57 = Instance.new("ImageLabel", vu56)
+v57.Image = "http://www.roblox.com/asset/?id=262619583"
+v57.Size = UDim2.new(1, 0, 1, 0)
+v57.BackgroundTransparency = 1
+v57.Visible = true
+local function vu69()
+    local v58 = lplr:GetMouse()
+    local v59 = math.huge
+    local v60, v61, v62 = pairs(workspace.Live:GetChildren())
+    local v63 = nil
+    while true do
+        local v64
+        v62, v64 = v60(v61, v62)
+        if v62 == nil then
+            break
+        end
+        local v65 = v64:FindFirstChild("HumanoidRootPart")
+        if v65 then
+            local v66, v67 = vu31:WorldToViewportPoint(v65.Position)
+            if v67 and v64.Name ~= lplr.Name then
+                local v68 = (Vector2.new(v58.X, v58.Y) - Vector2.new(v66.X, v66.Y)).magnitude
+                if v68 < v59 then
+                    v63 = v64.HumanoidRootPart
+                    v59 = v68
+                end
+            end
+        end
+    end
+    return v63
+end
+task.spawn(function()
+    while vu30.RenderStepped:Wait() do
+        if lagreplication then
+            settings().Network.IncomingReplicationLag = lagreplicationamount / 1000
+        else
+            settings().Network.IncomingReplicationLag = 0
+        end
+    end
+end)
+isMobile = false
+if uis.TouchEnabled then
+    isMobile = true
+end
+print(isMobile and "mobile" or (not isMobile and "not mobile" or false))
+local frontdashargs = {
+    {
+        Dash = Enum.KeyCode.W,
+        Key = Enum.KeyCode.Q,
+        Goal = "KeyPress"
+    }
+}
+local function frontdash()
+    lplr.Character.Communicate:FireServer(unpack(frontdashargs))
+end
+local function vu86(p83, p84)
+    if p84.Magnitude == 0 then
+        return 0
+    end
+    local v85 = p83.CFrame:VectorToObjectSpace(p84)
+    return (math.deg(math.atan2(v85.Z, v85.X)) + 360) % 360
+end
+local function stopAnimation(char, animationId)
+	local humanoid = char:FindFirstChildWhichIsA("Humanoid")
+	if humanoid then
+		local animator = humanoid:FindFirstChildWhichIsA("Animator")
+		if animator then
+			for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
+				if track.Animation and track.Animation.AnimationId == "rbxassetid://" .. tostring(animationId) then
+				    track.TimePosition = math.huge
+					track:Stop()
+					track:Destroy()
+				end
+			end
+		end
+	end
+end
+
+local function isAnimationRunning(char, animationId)
+	local humanoid = char:FindFirstChildWhichIsA("Humanoid")
+	if humanoid then
+		local animator = humanoid:FindFirstChildWhichIsA("Animator")
+		if animator then
+			for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
+				if track.Animation and track.Animation.AnimationId == "rbxassetid://" .. tostring(animationId) then
+					return true
+				else
+					return false
+				end
+			end
+		end
+	end
+end
+
+local function emoteDashSetup(char)
+    local vu105 = char:WaitForChild("HumanoidRootPart")
+    local connection = uis.InputBegan:Connect(function(input, t)
+        if not t then
+            if sidedashcancel and input.KeyCode == Enum.KeyCode[vu48.CurrentKeybind] and not (iis:IsKeyDown(Enum.KeyCode.W) or (uis:IsKeyDown(Enum.KeyCode.S) or isAnimationRunning(char, 10491993682))) then
+                local vel = vu105:FindFirstChild("dodgevelocity")
+                local newvel = vu105:FindFirstChild("newdodgevelocity")
+                if newvel then
+                    newvel:Destroy()
+                    stopAnimation(char, 10480793962)
+                    stopAnimation(char, 10480796021)
+                end
+                if vel then
+                    vel:Destroy()
+                    stopAnimation(char, 10480793962)
+                    stopAnimation(char, 10480796021)
+                end
+            end
+        end
+    end)
+    char.Destroying:Connect(function()
+        connection:Disconnect()
+    end)
+end
+local function noEndLagSetup(char)
+    local connection = uis.InputBegan:Connect(function(input, t)
+        if not t then
+            if nosidedashendlag and input.KeyCode == Enum.KeyCode.Q and not (uis:IsKeyDown(Enum.KeyCode.D) or (uis:IsKeyDown(Enum.KeyCode.A) or (uis:IsKeyDown(Enum.KeyCode.S) or (char:FindFirstChild("Freeze") or (char:FindFirstChild("Slowed") or char:FindFirstChild("WallCombo")))))) then
+                frontdash()
+            end
+        end
+    end)
+    char.Destroying:Connect(function()
+        connection:Disconnect()
+    end)
+end
+local function frontdashCancelSetup(char)
+    local hrp = char:WaitForChild("HumanoidRootPart")
+    local connection = uis.InputBegan:Connect(function(p119, p120)
+        if not p120 then
+            if frontdashcancel and p119.KeyCode == Enum.KeyCode[vu50.CurrentKeybind] then
+                local moveme = hrp:FindFirstChild("moveme")
+                local newmoveme = hrp:FindFirstChild("newmoveme")
+                if newmoveme and not newmoveme:GetAttribute("End") then
+                    newmoveme:Destroy()
+                end
+                if moveme and not moveme:GetAttribute("End") then
+                    moveme:Destroy()
+                end
+            end
+        end
+    end)
+    char.Destroying:Connect(function()
+        connection:Disconnect()
+    end)
+end
+local function mobilesetup(char, dashbutton)
+    task.wait()
+    dashbutton.Destroying:Connect(function()
+    end)
+    dashbutton.MouseButton1Down:Connect(function()
+        local v127 = char:WaitForChild("Humanoid")
+        local v128 = char:FindFirstChild("HumanoidRootPart")
+        local v129 = vu86(v128, v127.MoveDirection)
+        directionResult = nil
+        if v129 == 0 then
+            directionResult = "front"
+        elseif v129 >= 315 or v129 < 45 then
+            directionResult = "right"
+        elseif 135 <= v129 and v129 < 225 then
+            directionResult = "left"
+        elseif 45 <= v129 and v129 < 135 then
+            directionResult = "back"
+        elseif 225 <= v129 and v129 < 315 then
+            directionResult = "front"
+        end
+        if nosidedashendlag and directionResult == "front" and not (char:FindFirstChild("Freeze") or (char:FindFirstChild("Slowed") or char:FindFirstChild("WallCombo"))) then
+            frontdash()
+        end
+        if sidedashcancel and directionResult == "left" or directionResult == "right" and not isAnimationRunning(char, 10491993682) then
+            local v130 = v128:FindFirstChild("dodgevelocity")
+            local v131 = v128:FindFirstChild("newdodgevelocity")
+            if v131 then
+                v131:Destroy()
+                stopAnimation(char, 10480793962)
+                stopAnimation(char, 10480796021)
+            end
+            if v130 then
+                v130:Destroy()
+                stopAnimation(char, 10480793962)
+                stopAnimation(char, 10480796021)
+            end
+        end
+        if frontdashcancel and directionResult == "front" then
+            local v132 = v128:FindFirstChild("moveme")
+            local v133 = v128:FindFirstChild("newmoveme")
+            if v133 and not v133:GetAttribute("End") then
+                v133:Destroy()
+            end
+            if v132 and not v132:GetAttribute("End") then
+                v132:Destroy()
+            end
+        end
+    end)
+end
+lplr.PlayerGui.DescendantAdded:Connect(function(d)
+    if d.Name == "DashButton" then
+        repeat
+            task.wait()
+        until lplr.Character
+        task.spawn(mobilesetup, lplr.Character, d)
+    end
+end)
+if lplr.Character and isMobile then
+    local plr = lplr
+    task.spawn(mobilesetup, lplr.Character, lplr.WaitForChild(plr, "PlayerGui"):WaitForChild("TouchGui"):WaitForChild("TouchControlFrame"):WaitForChild("JumpButton"):WaitForChild("DashButton"))
+end
+local stunStates = {
+    "Slowed",
+    "ComboStun",
+    "Freeze"
+}
+local function nostunSetup(char)
+    char.ChildAdded:Connect(function(c)
+        if nostun and table.find(stunStates, c.Name) then
+            task.wait()
+            c:Destroy()
+        end
+    end)
+end
+
+local function sideAndBackdashMultiplierSetup(char)
+    local hrp = char:WaitForChild("HumanoidRootPart")
+    hrp.ChildAdded:Connect(function(pu143)
+        if pu143.Name == "dodgevelocity" and vu46.CurrentValue ~= 1 then
+            local vu144 = pu143:Clone()
+            vu144.Name = "newdodgevelocity"
+            vu144.Parent = hrp
+            local vu145 = vu46.CurrentValue
+            spawn(function()
+                repeat
+                    vu30.RenderStepped:Wait()
+                    local v146 = pu143.Velocity
+                    pu143.P = 0
+                    vu144.Velocity = Vector3.new(v146.X * vu145, v146.Y * vu145, v146.Z * vu145)
+                until not (hrp:FindFirstChild("dodgevelocity") and hrp:FindFirstChild("newdodgevelocity"))
+            end)
+        end
+    end)
+    hrp.ChildRemoved:Connect(function(p147)
+        local v148 = p147.Name == "dodgevelocity" and hrp:FindFirstChild("newdodgevelocity")
+        if v148 then
+            v148:Destroy()
+        end
+    end)
+end
+
+local function frontdashmultiplierSetup(p150)
+    local vu151 = p150:WaitForChild("HumanoidRootPart")
+    vu151.ChildAdded:Connect(function(pu152)
+        if pu152.Name == "moveme" and vu51.CurrentValue ~= 1 then
+            if pu152:GetAttribute("End") then
+                return
+            end
+            local vu153 = pu152:Clone()
+            vu153.Name = "newmoveme"
+            vu153.Parent = vu151
+            local vu154 = vu51.CurrentValue
+            spawn(function()
+                repeat
+                    vu30.RenderStepped:Wait()
+                    local v155 = pu152.Velocity
+                    vu153.Velocity = Vector3.new(v155.X * vu154, v155.Y * vu154, v155.Z * vu154)
+                until not (vu151:FindFirstChild("moveme") and vu151:FindFirstChild("newmoveme"))
+            end)
+        end
+    end)
+    vu151.ChildRemoved:Connect(function(p156)
+        local v157 = p156.Name == "moveme" and vu151:FindFirstChild("newmoveme")
+        if v157 then
+            v157:Destroy()
+        end
+    end)
+end
+workspace:SetAttribute("VIPServer", lplr.UserId)
+workspace:SetAttribute("VIPServerOwner", lplr.Name)
+
+local function vu165(pu159)
+    pu159.ChildAdded:Connect(function(p160)
+        if deathcounterindicator and p160.Name == "Counter" then
+            Instance.new("Highlight", pu159).Name = "dc"
+            task.spawn(playSound, 84596244576386)
+            local v161 = Library
+            local v162 = v161.Notify
+            local v163 = {
+                Title = "Death Counter Indicator",
+                Content = ("%s (@%s) has activated Death Counter"):format(plrs[pu159.Name].DisplayName, pu159.Name),
+                Duration = 5,
+                Image = "triangle-alert"
+            }
+            v162(v161, v163)
+        end
+    end)
+    pu159.ChildRemoved:Connect(function(p164)
+        if p164.Name == "Counter" and pu159:FindFirstChild("dc") then
+            pu159.dc:Destroy()
+        end
+    end)
+end
+local function vu168(pu166)
+    pu166:GetAttributeChangedSignal("Ulted"):Connect(function()
+        if saitamaultindicator then
+            if pu166:GetAttribute("Ulted") and pu166:GetAttribute("Character") == "Bald" then
+                local v167 = Instance.new("Highlight", pu166)
+                v167.Name = "ult"
+                v167.FillColor = Color3.fromRGB(110, 190, 255)
+                task.spawn(playSound, 84596244576386)
+                Library:Notify({
+                    Title = "Ultimate Indicator",
+                    Content = ("%s (@%s) has activated Saitama\'s Ultimate"):format(plrs[pu166.Name].DisplayName, pu166.Name),
+                    Duration = 5,
+                    Image = "triangle-alert"
+                })
+            elseif not pu166:GetAttribute("Ulted") and (pu166:GetAttribute("Character") == "Bald" and pu166:FindFirstChild("ult")) then
+                pu166.ult:Destroy()
+            end
+        end
+    end)
+end
+local function m1resetPredtionSetup(char)
+    char:GetAttributeChangedSignal("DashExtensionAttempt"):Connect(function()
+        if m1resetpredict and (char:GetAttribute("Combo") == 4 and not char:GetAttribute("HoldingShove")) then
+            task.spawn(playSound, 84596244576386)
+            Library:Notify({
+                Title = "M1 Reset Prediction",
+                Content = "Your next M1 reset will probably fail and result in knockback!",
+                Duration = 3,
+                Image = "circle-x"
+            })
+        end
+    end)
+end
+local function legitEmoteDashSetup(char)
+    char.ChildAdded:Connect(function(c)
+        if emotedash and c.Name == "DoingEmote" then
+            task.wait()
+            c:Destroy()
+        end
+    end)
+end
+local function noBlockAnimationSet(char)
+    local renderstepped = vu30.RenderStepped:Connect(function()
+        if noblockanimation then
+            stopAnimation(char, 10470389827)
+        end
+    end)
+    char.Destroying:Connect(function()
+        renderstepped:Disconnect()
+    end)
+end
+local vu177 = vu30.Heartbeat
+
+local function cFrameSpeedSetup(char)
+    local vu179 = char:WaitForChild("Humanoid")
+    local renderstepped1 = vu30.RenderStepped:Connect(function()
+        if cframespeed and vu179 then
+            local v180 = vu177:Wait()
+            if vu179.MoveDirection.Magnitude > 0 then
+                local v181 = cframespeedamount / 32 * 10
+                char:TranslateBy(vu179.MoveDirection * v180 * v181)
+            end
+        end
+    end)
+    char.Destroying:Connect(function()
+        renderstepped1:Disconnect()
+    end)
+end
+local v184, v185, v186 = pairs(plrs:GetPlayers())
+local vu187 = vu69
+local vu188 = vu31
+local vu189 = vu55
+local v190 = vu30
+local vu191 = vu56
+while true do
+    local v193
+    v186, v193 = v184(v185, v186)
+    if v186 == nil then
+        break
+    end
+    if v193.Character then
+        vu165(v193.Character)
+        vu168(v193.Character)
+    end
+    v193.CharacterAdded:Connect(vu165)
+    v193.CharacterAdded:Connect(vu168)
+end
+plrs.PlayerAdded:Connect(function(p194)
+    if p194.Character then
+        vu165(p194.Character)
+        vu168(p194.Character)
+    end
+    p194.CharacterAdded:Connect(vu165)
+    p194.CharacterAdded:Connect(vu168)
+end)
+if lplr.Character then
+    noEndLagSetup(lplr.Character)
+    emoteDashSetup(lplr.Character)
+    nostunSetup(lplr.Character)
+    frontdashCancelSetup(lplr.Character)
+    sideAndBackdashMultiplierSetup(lplr.Character)
+    frontdashmultiplierSetup(lplr.Character)
+    m1resetPredtionSetup(lplr.Character)
+    legitEmoteDashSetup(lplr.Character)
+    noBlockAnimationSet(lplr.Character)
+    cFrameSpeedSetup(lplr.Character)
+end
+
+lplr.CharacterAdded:Connect(emoteDashSetup)
+lplr.CharacterAdded:Connect(noEndLagSetup)
+lplr.CharacterAdded:Connect(nostunSetup)
+lplr.CharacterAdded:Connect(frontdashCancelSetup)
+lplr.CharacterAdded:Connect(sideAndBackdashMultiplierSetup)
+lplr.CharacterAdded:Connect(frontdashmultiplierSetup)
+lplr.CharacterAdded:Connect(m1resetPredtionSetup)
+lplr.CharacterAdded:Connect(legitEmoteDashSetup)
+lplr.CharacterAdded:Connect(noBlockAnimationSet)
+lplr.CharacterAdded:Connect(cFrameSpeedSetup)
+if vu25() then
+    local v195 = getrawmetatable(game)
+    setreadonly(v195, false)
+    local vu196 = v195.__namecall
+    v195.__namecall = newcclosure(function(p197, ...)
+        local v198 = getnamecallmethod()
+        local v199 = {
+            ...
+        }
+        if v198 == "FireServer" and p197.Name == "Communicate" then
+            if v199[1].Dash and v199[1].Dash == Enum.KeyCode.D or v199[1].Dash == Enum.KeyCode.A then
+                task.wait(vu45.CurrentValue or 0)
+                return vu196(p197, ...)
+            end
+        elseif emotedash and (v198 == "SetAttribute" and (p197.Name == lplr.Name and v199[1] == "_JustDashed")) or v199[1] == "EmoteStarted" then
+            v199[2] = tick() - 1
+            return vu196(p197, v199)
+        end
+        return vu196(p197, ...)
+    end)
+    setreadonly(v195, true)
+end
+if not isMobile then
+    uis.InputBegan:Connect(function(p200, p201)
+        if not p201 then
+            if lockon and p200.KeyCode == Enum.KeyCode[vu71.CurrentKeybind] then
+                if vu189 then
+                    vu189 = nil
+                    vu191.Adornee = nil
+                    vu191.Enabled = false
+                else
+                    vu189 = vu187()
+                    vu191.Adornee = vu187() or nil
+                    vu191.Enabled = true
+                end
+            end
+        end
+    end)
+end
+v190.RenderStepped:Connect(function()
+    if lockon and (vu189 and vu189.Parent) and vu189.Parent:FindFirstChild("Humanoid") then
+        local v202 = vu189.Position
+        vu29:Create(vu188, TweenInfo.new(0, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), {
+            CFrame = CFrame.new(vu188.CFrame.Position, v202)
+        }):Play()
+    else
+        vu189 = nil
+        vu191.Adornee = nil
+        vu191.Enabled = false
+    end
+end)
+task.spawn(function()
+    task.wait(0.5)
+    Library:LoadConfiguration()
+    task.wait(1)
+    local v203, v204 = vu25()
+    local v205 = {}
+    if v203 then
+        vu40:Set(("Your executor (%s) should be fully supported!"):format(vu2), "check", Color3.fromRGB(0, 150, 0), true)
+    else
+        local v206, v207, v208 = pairs(vu16)
+        while true do
+            local v209, v210 = v206(v207, v208)
+            if v209 == nil then
+                break
+            end
+            local v211, v212, v213 = pairs(v210)
+            v208 = v209
+            while true do
+                local v214
+                v213, v214 = v211(v212, v213)
+                if v213 == nil then
+                    break
+                end
+                local v215, v216, v217 = pairs(v204)
+                while true do
+                    local v218
+                    v217, v218 = v215(v216, v217)
+                    if v217 == nil then
+                        break
+                    end
+                    if v218[1] == v214 and not table.find(v205, v209) then
+                        table.insert(v205, v209)
+                        break
+                    end
+                end
+            end
+        end
+        vu40:Set(("Your executor (%s) is not fully supported."):format(vu2), "x", Color3.fromRGB(150, 0, 0), true)
+        local v219, v220, v221 = pairs(v205)
+        local v222 = ""
+        while true do
+            local v223
+            v221, v223 = v219(v220, v221)
+            if v221 == nil then
+                break
+            end
+            v222 = v222 .. string.format("- %s (%s)\n", v223, table.concat(vu16[v223], ", "))
+        end
+        local v224, v225, v226 = pairs(v204)
+        local v227 = ""
+        while true do
+            local v228
+            v226, v228 = v224(v225, v226)
+            if v226 == nil then
+                break
+            end
+            v227 = v227 .. string.format("- %s (%s)\n", v228[1], v228[2])
+        end
+        local CompatibilityGroup = Tabs.Compatibility:AddLeftGroupbox("Information")
+
+        CompatibilityGroup:AddLabel("Failed Functions")
+        CompatibilityGroup:AddLabel(v227, true)
+
+        CompatibilityGroup:AddDivider()
+
+        CompatibilityGroup:AddLabel("Reliant Features")
+        CompatibilityGroup:AddLabel(v222, true)
+        })
+    end
+end)
+print(("done, took %ss to load"):format(tick() - v1))
+task.spawn(playSound, 84596244576386)
+local v229 = Library.Notify
+Library:Notify({
+    Title = "Tempest Hub",
+    Description = ("Took %.2fs to load"):format(tick() - v1),
+    Time = 10,
+})
