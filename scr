@@ -411,7 +411,7 @@ local function frontdashmultiplierSetup(p150)
                 local vu153 = pu152:Clone()
                 vu153.Name = "newmoveme"
                 vu153.Parent = vu151
-                local vu154 = local vu154 = Options.frontdashdistancemultiplier.Value
+                local vu154 = Options.frontdashdistancemultiplier.Value
                 spawn(
                     function()
                         repeat
