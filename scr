@@ -411,7 +411,7 @@ local function frontdashmultiplierSetup(p150)
                 local vu153 = pu152:Clone()
                 vu153.Name = "newmoveme"
                 vu153.Parent = vu151
-                local vu154 = Options.frontdashdistancemultiplier.Value
+                local vu154 = vu51.CurrentValue
                 spawn(
                     function()
                         repeat
@@ -748,220 +748,6 @@ task.spawn(
         end
     end
 )
--- marco beg
-local TweenService = game:GetService("TweenService")
-local Camera = workspace.CurrentCamera
-
-local function TurnCamera(degrees, steps, totalTime)
-	steps = math.max(1, steps)
-
-	local stepAmount = degrees / steps
-	local stepTime = totalTime / steps
-
-	for i = 1, steps do
-		local goal = {
-			CFrame = Camera.CFrame * CFrame.Angles(0, math.rad(stepAmount), 0)
-		}
-
-		local tween = TweenService:Create(
-			Camera,
-			TweenInfo.new(
-				stepTime,
-				Enum.EasingStyle.Sine,
-				Enum.EasingDirection.Out
-			),
-			goal
-		)
-
-		tween:Play()
-		tween.Completed:Wait()
-	end
-end
-
-MarcoTable = {
-	IL = {
-		degrees = {
-			a = 180,
-			b = 0,
-			c = 0,
-	},
-		steps = {
-			a = 1,
-			b = 0,
-			c = 0,
-
-		},
-
-		duration = {
-			a = 0.1,
-			b = 0,
-			c = 0,
-
-		},
-
-		delay = {
-			a = 0,
-			b = 0,
-			c = 0,
-		}
-	},
-	IT = {
-		degrees = {
-			a = 85,
-			b = 120,
-			c = -35,
-
-		},
-
-		steps = {
-		    a = 1,
-		    b = 1,
-			c = 1,
-		},
-
-		duration = {
-			a =	0.1,
-			b =	0.1,
-			c =	0.1,
-		},
-
-		delay = {
-			a = 0,
-			b = 0,
-			c = 0,
-		},
-
-		setts = {
-			IS_WBDD = 0.1,
-			waitAndDash = true,
-		}
-}}
-ShortcutA = MarcoTable.IL
-ShortcutB = MarcoTable.IT
-
--- TurnCamera(degrees, steps, duration)
-local Debounce = false
-local Debounce2 = false
-
-local function ActivateLethalMarco()
-    frontdash()
-
-    TurnCamera(
-        ShortcutA.degrees.a,
-        ShortcutA.steps.a,
-        ShortcutA.duration.a
-    )
-    task.wait(ShortcutA.delay.a)
-
-    TurnCamera(
-        ShortcutA.degrees.b,
-        ShortcutA.steps.b,
-        ShortcutA.duration.b
-    )
-    task.wait(ShortcutA.delay.b)
-
-    TurnCamera(
-        ShortcutA.degrees.c,
-        ShortcutA.steps.c,
-        ShortcutA.duration.c
-    )
-    task.wait(ShortcutA.delay.c)
-end
-
-local function Instant_lethal()
-    uis.InputBegan:Connect(function(input, gp)
-        if gp or Debounce then
-            return
-        end
-
-        if input.KeyCode == Enum.KeyCode[Options.instantlethalkeybind.Value]
-        and InstantLethalEnabled then
-
-            Debounce = true
-
-            if ClickAndDash then
-                local Tool = lplr.Backpack:FindFirstChild("Lethal Whirlwind Stream")
-
-                if not Tool then
-                    warn("Move 'Lethal Whirlwind Stream' does not exist or is not in your backpack.")
-                    Debounce = false
-                    return
-                end
-
-                local LethalArgs = {
-                    {
-                        IsAutoActivate = true,
-                        Goal = "console Move",
-                        Tool = Tool
-                    }
-                }
-
-                lplr.Character.Communicate:FireServer(unpack(LethalArgs))
-
-                task.wait(3)
-                ActivateLethalMarco()
-            else
-                task.wait(Options.instantlethaldelay.Value)
-                ActivateLethalMarco()
-            end
-
-            Debounce = false
-        end
-    end)
-end
-
-local function ActivateInstantTwisted()
-    if ShortcutB.waitAndDash then
-        task.wait(ShortcutB.IS_WBDD)
-    end
-
-    frontdash()
-
-    TurnCamera(
-        ShortcutB.degrees.a,
-        ShortcutB.steps.a,
-        ShortcutB.duration.a
-    )
-    task.wait(0.0001)
-    task.wait(ShortcutB.delay.a)
-
-    TurnCamera(
-        ShortcutB.degrees.b,
-        ShortcutB.steps.b,
-        ShortcutB.duration.b
-    )
-    task.wait(0.0001)
-    task.wait(ShortcutB.delay.b)
-
-    TurnCamera(
-        ShortcutB.degrees.c,
-        ShortcutB.steps.c,
-        ShortcutB.duration.c
-    )
-    task.wait(0.0001)
-    task.wait(ShortcutB.delay.c)
-end
-
-local function Instant_Twisted()
-    uis.InputBegan:Connect(function(input, gp)
-        if gp or Debounce2 then
-            return
-        end
-
-        if input.KeyCode == Enum.KeyCode[Options.instanttwistedkeybind.Value]
-        and InstantTwistedEnabled then
-
-            Debounce2 = true
-
-            ActivateInstantTwisted()
-
-            Debounce2 = false
-        end
-    end)
-end
-
-Instant_lethal()
-Instant_Twisted()
 
 print("start")
 local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
@@ -981,8 +767,8 @@ local Window =
     {
         Center = true,
         AutoShow = true,
-        Title = "Tempest Hub",
-        Footer = "Tempest Hub",
+        Title = "femboy's lua",
+        Footer = "femboy's lua",
         Icon = 95816097006870,
         NotifySide = "Right",
         ShowCustomCursor = true
@@ -992,7 +778,6 @@ print("WINDOW CREATED") -- TEST REMOVE LATER
 
 local Tabs = {
     Main = Window:AddTab("Main", "user"),
-    Macros = Window:AddTab("Macros", "keyboard"),
     Compatibility = Window:AddTab("Compatibility", "search"),
     UI = Window:AddTab("UI", "settings"),
     Credits = Window:AddTab("Credits", "users")
@@ -1003,8 +788,6 @@ local Left = Tabs.Main:AddLeftGroupbox("Dash Modifications")
 local Right = Tabs.Main:AddRightGroupbox("Combat")
 
 local Movement = Tabs.Main:AddLeftGroupbox("Movement")
-local LethalBox = Tabs.Macros:AddLeftGroupbox("Instant Lethal")
-local TwistedBox = Tabs.Macros:AddRightGroupbox("Instant Twisted")
 local Visual = Tabs.Main:AddRightGroupbox("Visual")
 local Lag = Tabs.Main:AddLeftGroupbox("Lag Manipulation")
 local CompatibilityGroup = Tabs.Compatibility:AddLeftGroupbox("Information")
@@ -1017,8 +800,6 @@ sidedashcancel = true
 frontdashcancel = false
 nostun = false
 lockon = false
-InstantLethalEnabled = false
-InstantTwistedEnabled = false
 saitamaultindicator = false
 deathcounterindicator = false
 m1resetpredict = false
@@ -1290,9 +1071,9 @@ Lag:AddSlider(
 )
 
 Visual:AddToggle(
-    "extra slots gamepass",
+    "saitamaultindicator",
     {
-        Text = "Free?..",
+        Text = "Saitama Ultimate Indicator",
         Default = false,
         Callback = function(diddy)
             lplr:SetAttribute("ExtraSlots", diddy)
@@ -1301,9 +1082,9 @@ Visual:AddToggle(
 )
 
 Visual:AddToggle(
-    "emote search bar",
+    "saitamaultindicator",
     {
-        Text = "Free?..",
+        Text = "Saitama Ultimate Indicator",
         Default = false,
         Callback = function(diddy2)
             lplr:SetAttribute("EmoteSearchBar", diddy2)
@@ -1347,425 +1128,6 @@ Visual:AddSlider(
     }
 )
 
-
-Macro:AddDivider()
-Macro:AddLabel("Instant Twisted")
-local InstatwistedButton
-Macro:AddToggle("instanttwisted", {
-    Text = "Instant Twisted",
-    Default = false,
-
-    Callback = function(Value)
-        InstantTwistedEnabled = Value
-        if not isMobile then
-            return
-        end
-
-        if Value then
-            InstatwistedButton = Library:AddDraggableButton(
-                "IT",
-                function()
-                    ActivateInstantTwisted()
-                end,
-                true
-            )
-        else
-            if MobileButton then
-                MobileButton:Destroy()
-                MobileButton = nil
-            end
-        end
-    end,
-})
-    
-TwistedBox:AddToggle("instanttwisted", {
-    Text = "Instant Twisted",
-    Default = false,
-
-    Callback = function(Value)
-        InstantTwistedEnabled = Value
-    end,
-})
-
-TwistedBox:AddLabel("Instant Twisted Keybind")
-:AddKeyPicker("instanttwistedkeybind", {
-    Default = "E",
-    Mode = "Toggle",
-    Text = "Instant Twisted Keybind",
-    NoUI = false,
-})
-
-TwistedBox:AddToggle("ITWaitDash", {
-    Text = "Wait And Dash",
-    Default = ShortcutB.waitAndDash,
-
-    Callback = function(Value)
-        ShortcutB.waitAndDash = Value
-    end,
-})
-
-TwistedBox:AddSlider("ITWBDD", {
-    Text = "Wait Before Dash Delay",
-    Default = ShortcutB.IS_WBDD,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutB.IS_WBDD = Value
-    end,
-})
-
-TwistedBox:AddDivider()
-TwistedBox:AddLabel("Turn A")
-
-TwistedBox:AddSlider("ITDegA", {
-    Text = "Degrees A",
-    Default = ShortcutB.degrees.a,
-    Min = -360,
-    Max = 360,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutB.degrees.a = Value
-    end,
-})
-
-TwistedBox:AddSlider("ITStepA", {
-    Text = "Steps A",
-    Default = ShortcutB.steps.a,
-    Min = 1,
-    Max = 20,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutB.steps.a = Value
-    end,
-})
-
-TwistedBox:AddSlider("ITDurationA", {
-    Text = "Duration A",
-    Default = ShortcutB.duration.a,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutB.duration.a = Value
-    end,
-})
-
-TwistedBox:AddSlider("ITDelayA", {
-    Text = "Delay A",
-    Default = ShortcutB.delay.a,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutB.delay.a = Value
-    end,
-})
-
-TwistedBox:AddDivider()
-TwistedBox:AddLabel("Turn B")
-
-TwistedBox:AddSlider("ITDegB", {
-    Text = "Degrees B",
-    Default = ShortcutB.degrees.b,
-    Min = -360,
-    Max = 360,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutB.degrees.b = Value
-    end,
-})
-
-TwistedBox:AddSlider("ITStepB", {
-    Text = "Steps B",
-    Default = ShortcutB.steps.b,
-    Min = 1,
-    Max = 20,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutB.steps.b = Value
-    end,
-})
-
-TwistedBox:AddSlider("ITDurationB", {
-    Text = "Duration B",
-    Default = ShortcutB.duration.b,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutB.duration.b = Value
-    end,
-})
-
-TwistedBox:AddSlider("ITDelayB", {
-    Text = "Delay B",
-    Default = ShortcutB.delay.b,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutB.delay.b = Value
-    end,
-})
-
-TwistedBox:AddDivider()
-TwistedBox:AddLabel("Turn C")
-
-TwistedBox:AddSlider("ITDegC", {
-    Text = "Degrees C",
-    Default = ShortcutB.degrees.c,
-    Min = -360,
-    Max = 360,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutB.degrees.c = Value
-    end,
-})
-
-TwistedBox:AddSlider("ITStepC", {
-    Text = "Steps C",
-    Default = ShortcutB.steps.c,
-    Min = 1,
-    Max = 20,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutB.steps.c = Value
-    end,
-})
-
-TwistedBox:AddSlider("ITDurationC", {
-    Text = "Duration C",
-    Default = ShortcutB.duration.c,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutB.duration.c = Value
-    end,
-})
-
-TwistedBox:AddSlider("ITDelayC", {
-    Text = "Delay C",
-    Default = ShortcutB.delay.c,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutB.delay.c = Value
-    end,
-})
-
-local InstantLethalButton
-
-LethalBox:AddToggle("instantlethal", {
-    Text = "Instant Lethal",
-    Default = false,
-
-    Callback = function(Value)
-        InstantLethalEnabled = Value
-
-        if not isMobile then
-            return
-        end
-
-        if Value then
-            InstantLethalButton = Library:AddDraggableButton(
-                "IL",
-                function()
-                    ActivateLethalMarco()
-                end,
-                true
-            )
-        else
-            if InstantLethalButton then
-                InstantLethalButton:Destroy()
-                InstantLethalButton = nil
-            end
-        end
-    end,
-})
-
-LethalBox:AddLabel("Instant Lethal Keybind")
-:AddKeyPicker("instantlethalkeybind", {
-    Default = "R",
-    Mode = "Toggle",
-    Text = "Instant Lethal Keybind",
-    NoUI = false,
-})
-
-LethalBox:AddSlider("instantlethaldelay", {
-    Text = "Move Delay",
-    Default = 3,
-    Min = 0,
-    Max = 10,
-    Rounding = 1,
-    Suffix = "s",
-})
-
-LethalBox:AddDivider()
-LethalBox:AddLabel("Turn A")
-
-LethalBox:AddSlider("ILDegreesA", {
-    Text = "Degrees A",
-    Default = ShortcutA.degrees.a,
-    Min = -360,
-    Max = 360,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutA.degrees.a = Value
-    end,
-})
-
-LethalBox:AddSlider("ILStepsA", {
-    Text = "Steps A",
-    Default = ShortcutA.steps.a,
-    Min = 1,
-    Max = 20,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutA.steps.a = Value
-    end,
-})
-
-LethalBox:AddSlider("ILDurationA", {
-    Text = "Duration A",
-    Default = ShortcutA.duration.a,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutA.duration.a = Value
-    end,
-})
-
-LethalBox:AddSlider("ILDelayA", {
-    Text = "Delay A",
-    Default = ShortcutA.delay.a,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutA.delay.a = Value
-    end,
-})
-LethalBox:AddDivider()
-LethalBox:AddLabel("Turn B")
-
-LethalBox:AddSlider("ILDegreesB", {
-    Text = "Degrees B",
-    Default = ShortcutA.degrees.b,
-    Min = -360,
-    Max = 360,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutA.degrees.b = Value
-    end,
-})
-
-LethalBox:AddSlider("ILStepsB", {
-    Text = "Steps B",
-    Default = ShortcutA.steps.b,
-    Min = 1,
-    Max = 20,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutA.steps.b = Value
-    end,
-})
-
-LethalBox:AddSlider("ILDurationB", {
-    Text = "Duration B",
-    Default = ShortcutA.duration.b,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutA.duration.b = Value
-    end,
-})
-
-LethalBox:AddSlider("ILDelayB", {
-    Text = "Delay B",
-    Default = ShortcutA.delay.b,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutA.delay.b = Value
-    end,
-})
-LethalBox:AddDivider()
-LethalBox:AddLabel("Turn C")
-
-LethalBox:AddSlider("ILDegreesC", {
-    Text = "Degrees C",
-    Default = ShortcutA.degrees.c,
-    Min = -360,
-    Max = 360,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutA.degrees.c = Value
-    end,
-})
-
-LethalBox:AddSlider("ILStepsC", {
-    Text = "Steps C",
-    Default = ShortcutA.steps.c,
-    Min = 1,
-    Max = 20,
-    Rounding = 0,
-
-    Callback = function(Value)
-        ShortcutA.steps.c = Value
-    end,
-})
-
-LethalBox:AddSlider("ILDurationC", {
-    Text = "Duration C",
-    Default = ShortcutA.duration.c,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutA.duration.c = Value
-    end,
-})
-
-LethalBox:AddSlider("ILDelayC", {
-    Text = "Delay C",
-    Default = ShortcutA.delay.c,
-    Min = 0,
-    Max = 1,
-    Rounding = 2,
-
-    Callback = function(Value)
-        ShortcutA.delay.c = Value
-    end,
-})
 -- UI SETTINGS
 
 local MenuGroup = Tabs.UI:AddLeftGroupbox("Menu", "wrench")
@@ -1846,8 +1208,8 @@ SaveManager:SetLibrary(Library)
 SaveManager:IgnoreThemeSettings()
 SaveManager:SetIgnoreIndexes({"MenuKeybind"})
 
-ThemeManager:SetFolder("tempest-hub")
-SaveManager:SetFolder("tempest-hub")
+ThemeManager:SetFolder("femboy's lua")
+SaveManager:SetFolder("femboy's lua")
 
 SaveManager:BuildConfigSection(Tabs.UI)
 ThemeManager:ApplyToTab(Tabs.UI)
@@ -1856,7 +1218,7 @@ SaveManager:LoadAutoloadConfig()
 
 Library:OnUnload(
     function()
-        print("Tempest Hub unloaded")
+        print("femboy's lua unloaded")
     end
 )
 
@@ -1865,7 +1227,7 @@ task.spawn(playSound, 84596244576386)
 local v229 = Library.Notify
 Library:Notify(
     {
-        Title = "Tempest Hub",
+        Title = "femboy's lua loaded",
         Description = ("Took %.2fs to load"):format(tick() - v1),
         Time = 10
     }
