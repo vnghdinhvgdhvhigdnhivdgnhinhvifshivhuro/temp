@@ -411,7 +411,7 @@ local function frontdashmultiplierSetup(p150)
                 local vu153 = pu152:Clone()
                 vu153.Name = "newmoveme"
                 vu153.Parent = vu151
-                local vu154 = vu51.CurrentValue
+                local vu154 = local vu154 = Options.frontdashdistancemultiplier.Value
                 spawn(
                     function()
                         repeat
@@ -835,23 +835,36 @@ MarcoTable = {
 			IS_WBDD = 0.1,
 			waitAndDash = true,
 		}
-}
+}}
 ShortcutA = MarcoTable.IL
 ShortcutB = MarcoTable.IT
 
 -- TurnCamera(degrees, steps, duration)
 local Debounce = false
+local Debounce2 = false
 
 local function ActivateLethalMarco()
     frontdash()
 
-    TurnCamera(ShortcutA.degrees.a, ShortcutA.steps.a, ShortcutA.duration.a)
+    TurnCamera(
+        ShortcutA.degrees.a,
+        ShortcutA.steps.a,
+        ShortcutA.duration.a
+    )
     task.wait(ShortcutA.delay.a)
 
-    TurnCamera(ShortcutA.degrees.b, ShortcutA.steps.b, ShortcutA.duration.b)
+    TurnCamera(
+        ShortcutA.degrees.b,
+        ShortcutA.steps.b,
+        ShortcutA.duration.b
+    )
     task.wait(ShortcutA.delay.b)
 
-    TurnCamera(ShortcutA.degrees.c, ShortcutA.steps.c, ShortcutA.duration.c)
+    TurnCamera(
+        ShortcutA.degrees.c,
+        ShortcutA.steps.c,
+        ShortcutA.duration.c
+    )
     task.wait(ShortcutA.delay.c)
 end
 
@@ -863,55 +876,92 @@ local function Instant_lethal()
 
         if input.KeyCode == Enum.KeyCode[Options.instantlethalkeybind.Value]
         and InstantLethalEnabled then
+
             Debounce = true
+
             if ClickAndDash then
                 local Tool = lplr.Backpack:FindFirstChild("Lethal Whirlwind Stream")
+
                 if not Tool then
                     warn("Move 'Lethal Whirlwind Stream' does not exist or is not in your backpack.")
                     Debounce = false
                     return
-                elseif Tool then
-
-                    local LethalArgs = {
-                        {   IsAutoActivate = true,
-                            Goal = "console Move",
-                            Tool = Tool
-                        }
-                    }
-                    lplr.Character.Communicate:FireServer(unpack(LethalArgs))
                 end
-                task.wait(3) -- fix later
+
+                local LethalArgs = {
+                    {
+                        IsAutoActivate = true,
+                        Goal = "console Move",
+                        Tool = Tool
+                    }
+                }
+
+                lplr.Character.Communicate:FireServer(unpack(LethalArgs))
+
+                task.wait(3)
                 ActivateLethalMarco()
             else
                 task.wait(Options.instantlethaldelay.Value)
                 ActivateLethalMarco()
             end
+
             Debounce = false
         end
     end)
 end
 
 local function ActivateInstantTwisted()
-        if ShortcutB.waitAndDash then
-            task.wait(ShortcutB.IS_WBDD)
-        end
-		frontdash()
-		TurnCamera(ShortcutB.degrees.a, ShortcutB.steps.a, ShortcutB.duration.a) task.wait(0.0001) task.wait(ShortcutB.delay.a)
-		TurnCamera(ShortcutB.degrees.b, ShortcutB.steps.b, ShortcutB.duration.b) task.wait(0.0001) task.wait(ShortcutB.delay.b)
-		TurnCamera(ShortcutB.degrees.c, ShortcutB.steps.c, ShortcutB.duration.c) task.wait(0.0001) task.wait(ShortcutB.delay.c)
+    if ShortcutB.waitAndDash then
+        task.wait(ShortcutB.IS_WBDD)
     end
+
+    frontdash()
+
+    TurnCamera(
+        ShortcutB.degrees.a,
+        ShortcutB.steps.a,
+        ShortcutB.duration.a
+    )
+    task.wait(0.0001)
+    task.wait(ShortcutB.delay.a)
+
+    TurnCamera(
+        ShortcutB.degrees.b,
+        ShortcutB.steps.b,
+        ShortcutB.duration.b
+    )
+    task.wait(0.0001)
+    task.wait(ShortcutB.delay.b)
+
+    TurnCamera(
+        ShortcutB.degrees.c,
+        ShortcutB.steps.c,
+        ShortcutB.duration.c
+    )
+    task.wait(0.0001)
+    task.wait(ShortcutB.delay.c)
 end
 
 local function Instant_Twisted()
     uis.InputBegan:Connect(function(input, gp)
-		if gp or Debounce2 then return end
+        if gp or Debounce2 then
+            return
+        end
 
-		if input.KeyCode == Enum.KeyCode.E then
-			Debounce2 = true
-	ActivateInstantTwisted()
-    Debounce2 = false
+        if input.KeyCode == Enum.KeyCode[Options.instanttwistedkeybind.Value]
+        and InstantTwistedEnabled then
+
+            Debounce2 = true
+
+            ActivateInstantTwisted()
+
+            Debounce2 = false
+        end
+    end)
 end
 
+Instant_lethal()
+Instant_Twisted()
 
 print("start")
 local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
